@@ -106,16 +106,18 @@ Run all cells in order — the notebook is organized into clearly marked section
 
 ## 📊 Results
 
+Models were evaluated on a held-out validation set (20% of `train.csv`) using RMSE and R² Score.
+
 | Model | RMSE | R² |
 |---|---|---|
-| Linear Regression | _TBD_ | _TBD_ |
-| KNN Regressor | _TBD_ | _TBD_ |
-| Decision Tree Regressor | _TBD_ | _TBD_ |
-| Random Forest Regressor | _TBD_ | _TBD_ |
+| **Random Forest Regressor** | **39.12** | **0.954** |
+| Decision Tree Regressor | 58.50 | 0.896 |
+| KNN Regressor | 118.29 | 0.576 |
+| Linear Regression | 141.25 | 0.396 |
 
-**Best model:** _TBD_
+**Best model:** Random Forest Regressor — achieved the lowest error (RMSE ≈ 39) and explained ~95% of the variance in rental counts (R² ≈ 0.954), significantly outperforming the other models.
 
-> Fill this table in after running your final evaluation.
+The strong gap between Random Forest / Decision Tree and Linear Regression / KNN suggests the relationship between features (especially `hour`, `temp`, and `season`) and rental demand is highly non-linear — tree-based ensemble methods capture this much better than linear or distance-based approaches.
 
 ## 🛠️ Tech Stack
 
